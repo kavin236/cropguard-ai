@@ -9,16 +9,16 @@ RUN npm run build
 FROM python:3.12-slim AS runtime
 WORKDIR /app
 
-# OpenCV system libs + Noto Unicode fonts for English, Tamil, Malayalam, Telugu & Hindi PDFs
+# OpenCV headless libs + Noto Unicode fonts for English, Tamil, Malayalam, Telugu & Hindi PDFs
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libgl1 \
     libglib2.0-0 \
     fonts-noto-core \
     fonts-noto-extra \
     && rm -rf /var/lib/apt/lists/*
 
 COPY backend/requirements.txt ./requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
+RUN sed 's/^opencv-python.*/opencv-python-headless>=4.10.0/' requirements.txt > requirements.docker.txt \
+    && pip install --no-cache-dir -r requirements.docker.txt
 
 COPY backend/ ./
 COPY --from=frontend-builder /frontend/dist ./static_dist
