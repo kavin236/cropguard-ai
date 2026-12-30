@@ -43,6 +43,9 @@ origins = [
 railway_domain = os.getenv("RAILWAY_PUBLIC_DOMAIN", "").strip()
 if railway_domain:
     origins.append(f"https://{railway_domain}")
+render_external = os.getenv("RENDER_EXTERNAL_URL", "").strip()
+if render_external:
+    origins.append(render_external)
 
 app.add_middleware(
     CORSMiddleware,

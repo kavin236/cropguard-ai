@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -45,6 +46,10 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+render_url = os.getenv("RENDER_EXTERNAL_URL", "").strip()
+if render_url and settings.FRONTEND_ORIGIN == "http://localhost:5173":
+    settings.FRONTEND_ORIGIN = render_url
+
 if settings.DATABASE_URL.startswith("postgres://"):
     settings.DATABASE_URL = settings.DATABASE_URL.replace("postgres://", "postgresql+psycopg://", 1)
 elif settings.DATABASE_URL.startswith("postgresql://") and "+psycopg" not in settings.DATABASE_URL:
