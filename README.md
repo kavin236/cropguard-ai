@@ -1,5 +1,9 @@
 # CropGuard AI — Intelligent Agriculture Platform
 
+**Live Website:** [https://cropguard-ai-ngae.onrender.com](https://cropguard-ai-ngae.onrender.com)  
+**API Health Check:** [https://cropguard-ai-ngae.onrender.com/api/v1/health](https://cropguard-ai-ngae.onrender.com/api/v1/health)  
+*(Hosted via Docker + managed PostgreSQL on Render; free-tier instances may sleep after 15 minutes of inactivity and wake automatically on request.)*
+
 **Team Neural Nexus** | **Smart India Hackathon Problem Statement 26131**  
 *Problem Statement:* Early detection and management of crop diseases and pest infestations.  
 *Theme:* Agriculture, Food Tech & Rural Development  
