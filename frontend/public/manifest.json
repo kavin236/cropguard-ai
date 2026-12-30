@@ -1,0 +1,16 @@
+{
+  "name": "CropGuard AI",
+  "short_name": "CropGuard AI",
+  "description": "Early detection and management of crop diseases and pest infestations across 5 Indian languages.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8faf8",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
